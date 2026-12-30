@@ -12,6 +12,7 @@ const toggle = $(".toggle");
 const dialog = $("dialog");
 const player = $(".player");
 const more = $(".external");
+const jump = $(".jump");
 
 function setMenu(open) {
   nav.classList.toggle("open", open);
@@ -144,9 +145,16 @@ function configureIntro(video) {
         stage.classList.add("fallback-full");
         syncControls();
       });
-    } else if (video.webkitEnterFullscreen && video.readyState >= 1) {
-      video.webkitEnterFullscreen();
     } else {
+      // Some WebKit hosts expose the method without supporting this mode.
+      if (video.webkitSupportsFullscreen && video.webkitEnterFullscreen && video.readyState >= 1) {
+        try {
+          video.webkitEnterFullscreen();
+          return;
+        } catch {
+          // Use the same viewport-sized player as embedded browsers.
+        }
+      }
       stage.classList.add("fallback-full");
       syncControls();
     }
@@ -275,7 +283,7 @@ function openFilm(button) {
   const {id,title,offset,url,w,h,sound} = button.dataset;
   $("#dialog-title").textContent = title;
   player.style.setProperty("--movie-ratio",id ? 16 / 9 : Number(w)/Number(h));
-  more.hidden = !id;
+  $(".yt-actions").hidden = !id;
   dialog.showModal();
   if (id) {
     more.href = url;
@@ -284,8 +292,15 @@ function openFilm(button) {
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.title = title;
-    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id)
-      + "?autoplay=1&playsinline=1&rel=0&start=" + Number(offset);
+    const base = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id)
+      + "?autoplay=1&playsinline=1&rel=0&start=";
+    function cue(at) {
+      frame.src = base + at;
+      jump.textContent = at ? "Смотреть с начала" : "Перейти к " + time(Number(offset));
+      jump.onclick = () => cue(at ? 0 : Number(offset));
+    }
+    jump.hidden = !Number(offset);
+    cue(button.dataset.beginning === "true" ? 0 : Number(offset));
     player.append(frame);
     return;
   }
@@ -316,5 +331,6 @@ dialog.addEventListener("close", () => {
   const current = $("video",player);
   if (current) { current.pause(); current.muted = true; }
   player.replaceChildren();
+  jump.onclick = null;
   more.removeAttribute("href");
 });

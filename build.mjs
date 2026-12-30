@@ -80,7 +80,7 @@ function youtube(f) {
   const url = `https://www.youtube.com/watch?v=${f.id}&t=${f.start||0}s`;
   const stats= f.views ? ` · ${f.views.toLocaleString("ru-RU")} просмотров`:"";
   return `<article class="work reveal">
-    <button type="button" class="preview yt" aria-label="Смотреть на странице — ${e(f.title)}" data-title="${e(f.title)}" data-id="${e(f.id)}" data-offset="${e(f.start||0)}" data-url="${e(url)}">
+    <button type="button" class="preview yt" aria-label="Смотреть на странице — ${e(f.title)}" data-title="${e(f.title)}" data-id="${e(f.id)}" data-offset="${e(f.start||0)}" data-beginning="${!!f.playFromStart}" data-url="${e(url)}">
       <img loading="lazy" decoding="async" width="1280" height="720" src="${e(f.poster)}" alt="">
       <span class="start">${icon("play")}</span>
     </button>
@@ -212,7 +212,10 @@ const html = `<!doctype html>
         <button type="button" class="dialog-close" aria-label="Закрыть видео" autofocus>${icon("close")}</button>
       </div>
       <div class="player"></div>
-      <a class="external" ${external} hidden>${icon("youtube")}Открыть на YouTube</a>
+      <div class="yt-actions" hidden>
+        <button type="button" class="jump"></button>
+        <a class="external" ${external}>${icon("youtube")}На YouTube</a>
+      </div>
     </div>
   </dialog>
 </body>

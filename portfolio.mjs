@@ -39,7 +39,7 @@ export default {
       },
       {
         title: "iPhone водонепроницаемый или нет?",
-        id: "CdtB5euLnl8", start: 60, views: 73845,
+        id: "CdtB5euLnl8", start: 60, playFromStart: true, views: 73845,
         poster: "https://i.ytimg.com/vi/CdtB5euLnl8/maxresdefault.jpg"
       }
     ]

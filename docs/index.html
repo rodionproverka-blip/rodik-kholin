@@ -67,7 +67,7 @@
       <div class="section-intro reveal">
   <h2>С YouTube всё началось</h2><div class="prose"><p>Мой опыт начинался с YouTube. Уже тогда я работал с реальными проектами и аудиторией. Эти ролики отражают мой уровень на тот момент, но с тех пор мой подход к монтажу, визуальному повествованию и графике значительно изменился.</p></div></div>
       <div class="gallery archive-grid"><article class="work reveal">
-    <button type="button" class="preview yt" aria-label="Смотреть на странице — Замена слухового динамика на iPhone X" data-title="Замена слухового динамика на iPhone X" data-id="FyMoXjbJg0U" data-offset="43" data-url="https://www.youtube.com/watch?v=FyMoXjbJg0U&amp;t=43s">
+    <button type="button" class="preview yt" aria-label="Смотреть на странице — Замена слухового динамика на iPhone X" data-title="Замена слухового динамика на iPhone X" data-id="FyMoXjbJg0U" data-offset="43" data-beginning="false" data-url="https://www.youtube.com/watch?v=FyMoXjbJg0U&amp;t=43s">
       <img loading="lazy" decoding="async" width="1280" height="720" src="https://i.ytimg.com/vi/FyMoXjbJg0U/maxresdefault.jpg" alt="">
       <span class="start"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span>
     </button>
@@ -76,7 +76,7 @@
       <a href="https://www.youtube.com/watch?v=FyMoXjbJg0U&amp;t=43s" target="_blank" rel="noopener noreferrer" aria-label="Открыть на YouTube — Замена слухового динамика на iPhone X"><svg class="icon youtube" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></p>
     </div>
   </article><article class="work reveal">
-    <button type="button" class="preview yt" aria-label="Смотреть на странице — iPhone водонепроницаемый или нет?" data-title="iPhone водонепроницаемый или нет?" data-id="CdtB5euLnl8" data-offset="60" data-url="https://www.youtube.com/watch?v=CdtB5euLnl8&amp;t=60s">
+    <button type="button" class="preview yt" aria-label="Смотреть на странице — iPhone водонепроницаемый или нет?" data-title="iPhone водонепроницаемый или нет?" data-id="CdtB5euLnl8" data-offset="60" data-beginning="true" data-url="https://www.youtube.com/watch?v=CdtB5euLnl8&amp;t=60s">
       <img loading="lazy" decoding="async" width="1280" height="720" src="https://i.ytimg.com/vi/CdtB5euLnl8/maxresdefault.jpg" alt="">
       <span class="start"><svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg></span>
     </button>
@@ -254,7 +254,10 @@
         <button type="button" class="dialog-close" aria-label="Закрыть видео" autofocus><svg class="icon close" aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
       <div class="player"></div>
-      <a class="external" target="_blank" rel="noopener noreferrer" hidden><svg class="icon youtube" aria-hidden="true"><use href="#i-youtube"/></svg>Открыть на YouTube</a>
+      <div class="yt-actions" hidden>
+        <button type="button" class="jump"></button>
+        <a class="external" target="_blank" rel="noopener noreferrer"><svg class="icon youtube" aria-hidden="true"><use href="#i-youtube"/></svg>На YouTube</a>
+      </div>
     </div>
   </dialog>
 </body>
