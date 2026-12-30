@@ -31,6 +31,7 @@ svg{flex-shrink:0}
 button[hidden],a[hidden],[hidden]{display:none!important}
 ::selection{background:#ed453b;color:white}
 .skip{position:fixed;z-index:20;top:1rem;left:1rem;padding:1rem 2rem;background:var(--paper);color:var(--ink);transform:translateY(-200%)}
+.skip:not(:focus){opacity:0;pointer-events:none}
 .skip:focus{transform:none}
 .mast{height:var(--mast);padding-inline:var(--side);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative;z-index:5;background:var(--ink)}
 .brand{display:inline-flex;align-items:center;justify-self:start;min-height:44px}
@@ -122,6 +123,13 @@ h3{font-weight:540;font-size:clamp(1.5rem,2vw,2.4rem);line-height:1.14;letter-sp
 .cases[data-size="2"]{grid-template-columns:1.12fr 1fr;max-width:70rem}
 .cases .work:nth-child(2){margin-top:6vw}
 .cases .work:nth-child(3){margin-top:12vw}
+@media(min-width:1051px){
+  .cases[data-size="4"]{grid-template-columns:1.28fr repeat(3,1fr);--step:min(3vw,3.3rem)}
+  .cases[data-size="4"] .work:nth-child(2){margin-top:var(--step)}
+  .cases[data-size="4"] .work:nth-child(3){margin-top:calc(2 * var(--step))}
+  .cases[data-size="4"] .work:nth-child(4){margin-top:calc(3 * var(--step))}
+  .cases[data-size="4"] .work:not(:first-child) h3{font-size:clamp(1.38rem,1.78vw,2rem)}
+}
 .cases .work-info p{max-width:33ch}
 .cases .work-info .role{color:#252523;margin-top:1.08rem;font-weight:560}
 .cases .work-info .role+p{margin-top:.21rem}
@@ -194,6 +202,9 @@ dialog::backdrop{background:#060606}
   .statement{max-width:46vw}
   .cases{grid-template-columns:1.24fr 1fr 1fr}
   .cases h3{font-size:1.38rem}
+  .cases[data-size="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cases[data-size="4"] .work:nth-child(n){margin-top:0;display:block;grid-column:auto}
+  .cases[data-size="4"] .work h3{font-size:clamp(1.38rem,3.15vw,1.9rem)}
   .section-intro,.yume-intro{grid-template-columns:1fr 1.15fr}
   .yume-intro{grid-template-columns:1fr 1fr}
   .total span{font-size:10.1vw}
@@ -343,6 +354,19 @@ dialog::backdrop{background:#060606}
   .cases,.cases[data-size="2"]{grid-template-columns:1fr}
   .cases .work:not(:first-child) .kind{min-height:0}
   .cases .work:not(:first-child) h3{font-size:1.45rem}
+}
+@media(max-width:680px){
+  .cases[data-size="4"] .work:not(:first-child) .kind{min-height:0;font-size:1rem}
+}
+@media(max-width:560px){
+  .cases[data-size="4"]{grid-template-columns:1fr;row-gap:2rem}
+  .cases[data-size="4"] .work:first-child h3{font-size:1.65rem}
+  .cases[data-size="4"] .work:not(:first-child){display:grid;grid-template-columns:42% 1fr;gap:1rem;align-items:center}
+  .cases[data-size="4"] .work:not(:first-child) .work-info{margin-top:0}
+  .cases[data-size="4"] .work:not(:first-child) .work-info p{font-size:clamp(.91rem,3.82vw,1rem);line-height:1.38}
+  .cases[data-size="4"] .work:not(:first-child) .kind{display:block;margin-bottom:.35rem}
+  .cases[data-size="4"] .work:not(:first-child) .role{margin-top:.68rem}
+  .cases[data-size="4"] .work:not(:first-child) h3{font-size:clamp(1.22rem,5vw,1.5rem)}
 }
 @media(max-height:700px) and (max-width:680px) and (orientation:portrait){
   :root{--mast:3.65rem}

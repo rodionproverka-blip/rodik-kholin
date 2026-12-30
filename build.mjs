@@ -221,5 +221,5 @@ const html = `<!doctype html>
 </body>
 </html>
 `;
-writeFileSync(new URL("index.html",here),html);
+writeFileSync(new URL("index.html",here),html.replace(/^[ \t]+\n/gm,""));
 console.log(`${info.size} локальных видео. Создан docs/index.html`);

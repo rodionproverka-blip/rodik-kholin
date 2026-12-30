@@ -16,12 +16,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: ${{ inputs.publish_static && 'portfolio-static' || 'portfolio-pages' }}
-  cancel-in-progress: false
+  group: portfolio-pages
+  cancel-in-progress: true
 
 jobs:
   publish:
-    runs-on: ${{ inputs.publish_static && 'macos-15' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ inputs.publish_static && 'ubuntu-slim' || 'ubuntu-latest' }}
     timeout-minutes: 15
     environment:
       name: github-pages

@@ -55,11 +55,18 @@ export default {
     ],
     films: [
       {
-        title: "Гамабунта из «Наруто»",
-        kind: "Товарный ролик",
-        role: "Монтаж",
-        task: "Показать фактуру статуи Simple Plan Studio крупным планом и в ритм музыки раскрыть подсветку основания.",
-        video: "media/gamabunta.mp4", poster: "posters/gamabunta.webp"
+        title: "Великая Герта",
+        kind: "Ролик с УТП",
+        role: "Монтаж и графика",
+        task: "Начать с мема Kuru-Kuru, а затем крупно показать хрупкие детали фигурки и объяснить, зачем ей надёжная упаковка.",
+        video: "media/herta.mp4", poster: "posters/herta.webp"
+      },
+      {
+        title: "Почему Хин — «батон»?",
+        kind: "Обзор фигурки",
+        role: "Монтаж и графика",
+        task: "Сопоставить кадры из «Ходячего замка» с фигуркой и обыграть прозвище Хина.",
+        video: "media/hin.mp4", poster: "posters/hin.webp"
       },
       {
         title: "Фигурки на Авито",
@@ -69,11 +76,11 @@ export default {
         video: "media/avito.mp4", poster: "posters/avito.webp"
       },
       {
-        title: "У нас есть всё",
-        kind: "Ролик с УТП",
-        role: "Сценарий, графика и монтаж",
-        task: "Разыграть спор о любимом фандоме и показать, как YumeGram помогает найти даже редкие фигурки под заказ.",
-        video: "media/catalog.mp4", poster: "posters/catalog.webp"
+        title: "Гамабунта из «Наруто»",
+        kind: "Товарный ролик",
+        role: "Монтаж",
+        task: "Показать фактуру статуи Simple Plan Studio крупным планом и в ритм музыки раскрыть подсветку основания.",
+        video: "media/gamabunta.mp4", poster: "posters/gamabunta.webp"
       }
     ],
     feature: {
@@ -92,13 +99,14 @@ export default {
     intro: "Делал видеопоздравления, брал индивидуальные заказы и работал на съёмках для МегаФона.",
     films: [
       {
-        title: "Новогодний клип",
-        kind: "МегаФон", video: "media/new-year.mp4", poster: "posters/new-year.webp"
+        title: "Москва на связи",
+        kind: "МегаФон", video: "media/moscow.mp4", poster: "posters/moscow.webp",
+        caption: "Новогодний клип на улицах Москвы"
       },
       {
-        title: "Что такое 6G?",
-        kind: "МегаАкадемия", video: "media/academy.mp4", poster: "posters/academy.webp",
-        caption: "Образовательное видео"
+        title: "6G на ощупь",
+        kind: "МегаФон · МегаАкадемия", video: "media/academy-6g.mp4", poster: "posters/academy-6g.webp",
+        caption: "Образовательный ролик с анимацией о связи шестого поколения"
       }
     ]
   },
