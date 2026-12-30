@@ -2,6 +2,8 @@
 
 [Открыть портфолио](https://rodionproverka-blip.github.io/rodik-kholin/) · [Редактировать данные](./portfolio.mjs)
 
+[Скачать портфолио одним файлом](https://raw.githubusercontent.com/rodionproverka-blip/rodik-kholin/main/RODIK-KHOLIN.zip) (ZIP, 1,4 МБ). Распакуйте архив и откройте `RODIK KHOLIN.html` в браузере. Для воспроизведения нужен интернет. Видео загружаются из GitHub, а архивные работы открываются на YouTube. В файл вошли [работы из этой версии сайта](https://github.com/rodionproverka-blip/rodik-kholin/commit/7e5a4579c4365b2b47bcef9c04c058330265032b). Архив не меняется при обновлении сайта.
+
 ## Как обновить подборку
 
 Тексты, ссылки, статистика и описания работ хранятся в `portfolio.mjs`. Этот файл можно редактировать прямо на GitHub. После сохранения в ветке `main` [GitHub Actions](https://github.com/rodionproverka-blip/rodik-kholin/actions/workflows/portfolio.yml) автоматически создаёт страницу и публикует её в GitHub Pages.
