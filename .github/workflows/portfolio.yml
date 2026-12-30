@@ -2,7 +2,13 @@ name: Portfolio on GitHub Pages
 on:
   push:
     branches: [main]
+    paths: ['docs/**', 'portfolio.mjs', 'build.mjs']
   workflow_dispatch:
+    inputs:
+      publish_static:
+        description: 'Опубликовать готовый каталог docs без пересборки'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -10,12 +16,12 @@ permissions:
   id-token: write
 
 concurrency:
-  group: portfolio-pages
+  group: ${{ inputs.publish_static && 'portfolio-static' || 'portfolio-pages' }}
   cancel-in-progress: false
 
 jobs:
   publish:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ${{ inputs.publish_static && 'macos-15' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 15
     environment:
       name: github-pages
@@ -25,12 +31,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Check video tools
+        if: ${{ !inputs.publish_static }}
         run: |
           if ! command -v ffprobe >/dev/null; then
             sudo apt-get update -qq
             sudo apt-get install --no-install-recommends -y ffmpeg
           fi
       - name: Build portfolio
+        if: ${{ !inputs.publish_static }}
         run: node build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
